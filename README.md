@@ -6,23 +6,46 @@ Claude's built-in `/copy` only writes Markdown. Most rich-text editors don't ren
 
 ## Install
 
+One command, works across **Claude Code, Codex CLI, Cursor, Windsurf, Cline, Continue, Gemini CLI**, and ~30 other agents:
+
 ```bash
-git clone https://github.com/Tetra-Research/copy-pasta ~/.claude/skills/copy-pasta
-cd ~/.claude/skills/copy-pasta
-npm install
+npx skills add Tetra-Research/copy-pasta
 ```
 
-Dependencies you need on your machine:
-- `pandoc` (markdown → HTML): `brew install pandoc`
+The installer auto-detects which agents you have and asks which to configure. Files land in your agent's native skill directory (`~/.claude/skills/`, `~/.codex/skills/`, etc.).
+
+`npx skills` is the [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI.
+
+### Common variations
+
+```bash
+# user-level instead of per-project
+npx skills add Tetra-Research/copy-pasta -g
+
+# specific agents only
+npx skills add Tetra-Research/copy-pasta --agent claude-code cursor
+
+# update / remove
+npx skills update copy-pasta
+npx skills remove copy-pasta
+```
+
+### Runtime dependencies
+
+The skill needs these on your machine (the dispatcher checks on first run and prints install hints if missing):
+
+- `pandoc` — markdown → HTML (`brew install pandoc` / `apt install pandoc`)
 - `node` ≥ 18
-- macOS: `osascript`/`pbcopy` (built-in)
+- macOS: `osascript` + `pbcopy` (built-in)
 - Linux: `xclip` or `wl-copy`
+
+Node deps (`markdown-it`) auto-install on first invocation.
 
 ## Usage
 
-Through Claude (or any agent that loads the skill): just say "copy this for Slack" / "format this for Gmail" / "paste-ready for LinkedIn." Claude reads `SKILL.md`, picks a target, and runs `scripts/dispatch.sh`.
+Through Claude (or any agent that loads the skill): just say "copy this for Slack" / "format this for Gmail" / "paste-ready for LinkedIn." The agent reads `SKILL.md`, picks a target, and runs `scripts/dispatch.sh`.
 
-Direct CLI:
+Direct CLI (from the installed skill directory, e.g. `~/.claude/skills/copy-pasta/`):
 
 ```bash
 echo "$MARKDOWN" | scripts/dispatch.sh slack

@@ -12,6 +12,21 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 TARGETS_DIR="$SKILL_DIR/targets"
 
+ensure_deps() {
+  if ! command -v node >/dev/null 2>&1; then
+    echo "copy-pasta: 'node' not found (need ≥18). Install via brew install node or nvm." >&2
+    exit 1
+  fi
+  if ! command -v pandoc >/dev/null 2>&1; then
+    echo "copy-pasta: 'pandoc' not found. Install via brew install pandoc (macOS) or apt install pandoc (Linux)." >&2
+    exit 1
+  fi
+  if [[ ! -d "$SKILL_DIR/node_modules" ]]; then
+    echo "copy-pasta: first-run setup, installing npm deps..." >&2
+    (cd "$SKILL_DIR" && npm install --silent --no-audit --no-fund) >&2
+  fi
+}
+
 usage() {
   cat <<EOF
 Usage:
@@ -44,6 +59,8 @@ case "$1" in
   --help|-h) usage; exit 0 ;;
   --list)    list_targets; exit 0 ;;
 esac
+
+ensure_deps
 
 TARGET="$1"; shift
 DRY_RUN=0
