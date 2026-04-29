@@ -24,13 +24,13 @@ If the user just says "copy this" with no destination, ask which platform — or
 The entry point is `scripts/dispatch.sh`. Pipe the source markdown on stdin:
 
 ```bash
-echo "$MARKDOWN" | ${CLAUDE_SKILL_DIR}/scripts/dispatch.sh <target> [--unicode-bold] [--dry-run]
+echo "$MARKDOWN" | scripts/dispatch.sh <target> [--unicode-bold] [--dry-run]
 ```
 
 Or:
 
 ```bash
-${CLAUDE_SKILL_DIR}/scripts/dispatch.sh <target> --from path/to/draft.md
+scripts/dispatch.sh <target> --from path/to/draft.md
 ```
 
 Useful flags:
