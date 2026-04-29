@@ -1,6 +1,7 @@
 ---
 name: copy-pasta
-description: Use when the user wants to copy LLM output into a specific editor (Slack, Gmail, Notion, Substack, LinkedIn, Twitter/X, Hacker News, Discord, WhatsApp, Telegram, Reddit, iMessage, Google Docs, etc.) with platform-correct formatting instead of raw markdown. Detects the target, applies the right transform, and writes a multi-flavor clipboard payload so paste fidelity matches what the editor actually accepts.
+description: Use when copying LLM output into Slack, Gmail, Notion, Substack, LinkedIn, Twitter, Hacker News, Discord, or other editors that mangle raw markdown on paste. Writes the right clipboard payload per target.
+allowed-tools: Read Bash
 ---
 
 # copy-pasta
@@ -23,13 +24,13 @@ If the user just says "copy this" with no destination, ask which platform — or
 The entry point is `scripts/dispatch.sh`. Pipe the source markdown on stdin:
 
 ```bash
-echo "$MARKDOWN" | ~/.claude/skills/copy-pasta/scripts/dispatch.sh <target> [--unicode-bold] [--dry-run]
+echo "$MARKDOWN" | ${CLAUDE_SKILL_DIR}/scripts/dispatch.sh <target> [--unicode-bold] [--dry-run]
 ```
 
 Or:
 
 ```bash
-~/.claude/skills/copy-pasta/scripts/dispatch.sh <target> --from path/to/draft.md
+${CLAUDE_SKILL_DIR}/scripts/dispatch.sh <target> --from path/to/draft.md
 ```
 
 Useful flags:
@@ -80,7 +81,7 @@ The dispatch and transform scripts assume:
 
 If a script fails because a dep is missing, surface a clear install hint (`brew install pandoc`, `apt install xclip`, etc.) rather than a stack trace.
 
-## Important rules
+## Gotchas
 
 - **Never enable `--unicode-bold` by default.** Only when the user asks. Mathematical-alphanumeric chars are screen-reader hostile, break substring search, and look spammy on professional platforms.
 - **Never invent a transform.** If `targets/<x>.md` doesn't exist, scaffold one explicitly with the user — don't silently fall through to `default`.
