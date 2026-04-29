@@ -1,0 +1,64 @@
+=== HTML flavor ===
+<h1 id="headline-of-the-piece">Headline of the piece</h1>
+<p>This is a paragraph with <strong>bold</strong> text, <em>italic</em> text, and a <a href="https://example.com">link to example</a>. It also has <code>inline code</code> mixed in.</p>
+<h2 id="a-subhead">A subhead</h2>
+<p>Here's another paragraph. It has <del>strikethrough</del> and references a URL like <a href="https://github.com/Tetra-Research/copy-pasta">https://github.com/Tetra-Research/copy-pasta</a> directly.</p>
+<h3 id="even-smaller">Even smaller</h3>
+<p>A bulleted list:</p>
+<ul>
+<li>First item with <strong>bold</strong></li>
+<li>Second item with a <a href="https://example.org">link</a></li>
+<li>Third item</li>
+</ul>
+<p>A numbered list:</p>
+<ol type="1">
+<li>Step one</li>
+<li>Step two</li>
+<li>Step three</li>
+</ol>
+<p>A code block:</p>
+<pre class="js"><code>function hello(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+<blockquote>
+<p>A blockquote with <strong>emphasis</strong> inside. Multiple lines.</p>
+</blockquote>
+<hr />
+<p>That's the sample.</p>
+=== plain flavor ===
+# Headline of the piece
+
+This is a paragraph with **bold** text, *italic* text, and a [link to example](https://example.com). It also has `inline code` mixed in.
+
+## A subhead
+
+Here's another paragraph. It has ~~strikethrough~~ and references a URL like https://github.com/Tetra-Research/copy-pasta directly.
+
+### Even smaller
+
+A bulleted list:
+
+- First item with **bold**
+- Second item with a [link](https://example.org)
+- Third item
+
+A numbered list:
+
+1. Step one
+2. Step two
+3. Step three
+
+A code block:
+
+```js
+function hello(name) {
+  return `Hello, ${name}!`;
+}
+```
+
+> A blockquote with **emphasis** inside.
+> Multiple lines.
+
+---
+
+That's the sample.

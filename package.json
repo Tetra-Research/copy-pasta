@@ -1,0 +1,14 @@
+{
+  "name": "copy-pasta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform rich-paste skill for LLM output",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Copy Pasta"
+  short_description: "Copy LLM output into any editor with the right formatting"
+  default_prompt: "Use $copy-pasta to copy this for [platform]"
